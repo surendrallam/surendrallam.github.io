@@ -11,8 +11,11 @@ Source of **[surendrallam.com](https://surendrallam.com)**, the portfolio of Sur
 | [ask-your-data-agent](https://github.com/surendrallam/ask-your-data-agent) | A Claude agent that answers business questions with read-only SQL and shows the query behind every number. |
 | [grounded-rag-assistant](https://github.com/surendrallam/grounded-rag-assistant) | A support assistant that answers only from your documents and cites every answer. |
 | [refund-triage-agent](https://github.com/surendrallam/refund-triage-agent) | A refund-email agent: Claude reads and writes, code decides eligibility, amounts and limits. |
+| [stripe-webhook-idempotency](https://github.com/surendrallam/stripe-webhook-idempotency) | A work sample: a Stripe Checkout webhook on AWS Lambda that creates each order once. |
+| [voice-booking-guard](https://github.com/surendrallam/voice-booking-guard) | A work sample: booking rules for a LiveKit voice agent, where code decides when a booking may happen. |
+| [supabase-rls-check](https://github.com/surendrallam/supabase-rls-check) | A work sample: an offline security check for Supabase apps. |
 
-Each repository publishes its benchmark, method and raw results.
+The first three publish their benchmark, method and raw results; the work samples publish their tests.
 
 ## How the site is built
 

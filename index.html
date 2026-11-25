@@ -196,6 +196,7 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
 .service .kicker { font-family: var(--font-mono); font-size: var(--label); color: var(--accent); letter-spacing: 0.04em; }
 .service p { color: var(--muted); font-size: var(--text-sm); }
 .service ul.points { margin: 0; padding-left: 18px; color: var(--fg); font-size: var(--text-sm); display: grid; gap: 4px; }
+.service-wide { grid-column: 1 / -1; }
 
 /* Process */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
@@ -342,6 +343,9 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mobile-cta { transition: none !important; transform: none !important; } }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Surendra Allam","url":"https://surendrallam.com/","jobTitle":"Senior AI Engineer","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/surendrallam","https://github.com/surendrallam"],"knowsAbout":["AI agents","Retrieval-augmented generation","LLM cost and latency","Voice agents","Claude API"]}
+</script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -362,7 +366,7 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
   <main id="main">
     <div class="hero">
       <div class="hero-copy">
-        <a class="news" href="#work"><b>New</b><span>3 open-source AI projects, every number published</span></a>
+        <a class="news" href="#work"><b>New</b><span>6 open-source projects, every number published</span></a>
         <p class="eyebrow">Senior AI Engineer · Bengaluru, India</p>
         <h1>AI features that hold&nbsp;up in production.</h1>
         <p class="lede">I build AI agents, knowledge assistants and voice agents into products that already have users. Then I measure them: accuracy, cost per answer, latency.</p>
@@ -408,7 +412,7 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
       <div class="section-head">
         <p class="eyebrow">Work</p>
         <h2 id="work-title">Proof you can check</h2>
-        <p class="section-lede">Three open-source projects with every number published, and the production work behind them.</p>
+        <p class="section-lede">Three benchmarked open-source projects, three work samples with their tests, and the production work behind them.</p>
       </div>
 
       <article class="featured card" aria-labelledby="featured-title">
@@ -478,6 +482,33 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
           <p>The engineering team I lead moved to AI-first development with Claude Code, across three AI products for customers in the US and India.</p>
           <ul class="chips" aria-label="Stack"><li>Claude Code</li></ul>
           <div class="metric"><strong>Weeks → days</strong><span>feature delivery time</span></div>
+        </article>
+      </div>
+
+      <div class="cases">
+        <article class="case card">
+          <p class="case-tag">Open source · work sample · November 2026</p>
+          <h3>A Stripe webhook that creates each order once</h3>
+          <p>A Stripe Checkout webhook on AWS Lambda that creates each order once and queues one print job for any retry within SQS FIFO's 5-minute deduplication window. A work sample, not deployed or run with real payments.</p>
+          <ul class="chips" aria-label="Built with"><li>Stripe</li><li>AWS Lambda</li><li>DynamoDB</li><li>SQS FIFO</li><li>Python</li></ul>
+          <div class="metric"><strong>32 tests</strong><span>with mocked AWS</span></div>
+          <div class="actions"><a class="btn btn-ghost arrow" href="https://github.com/surendrallam/stripe-webhook-idempotency" target="_blank" rel="noopener" aria-label="Code and tests for the Stripe webhook">Code and tests</a></div>
+        </article>
+        <article class="case card">
+          <p class="case-tag">Open source · work sample · November 2026</p>
+          <h3>Booking rules for a LiveKit voice agent</h3>
+          <p>The LLM runs the call; code decides whether each booking may happen. The caller's name and number are read back and confirmed, and only the exact time the caller said yes to is booked. A work sample, tested offline, not on a real call.</p>
+          <ul class="chips" aria-label="Built with"><li>LiveKit</li><li>Voice agents</li><li>Python</li></ul>
+          <div class="metric"><strong>18 synthetic calls</strong><span>including a maybe, a misheard name and a lost digit</span></div>
+          <div class="actions"><a class="btn btn-ghost arrow" href="https://github.com/surendrallam/voice-booking-guard" target="_blank" rel="noopener" aria-label="Code and tests for the voice booking rules">Code and tests</a></div>
+        </article>
+        <article class="case card">
+          <p class="case-tag">Open source · work sample · November 2026</p>
+          <h3>A pre-beta security check for Supabase apps</h3>
+          <p>An offline check for two common mistakes that leave a Supabase app open: tables that anyone with the publishable key can read or change, and server-only keys shipped in front-end code. A work sample, run on a fictional app.</p>
+          <ul class="chips" aria-label="Built with"><li>Supabase</li><li>Postgres RLS</li><li>Python</li></ul>
+          <div class="metric"><strong>57 tests</strong><span>each database finding names Supabase's matching Security Advisor lint</span></div>
+          <div class="actions"><a class="btn btn-ghost arrow" href="https://github.com/surendrallam/supabase-rls-check" target="_blank" rel="noopener" aria-label="Code and tests for the Supabase security check">Code and tests</a></div>
         </article>
       </div>
 
@@ -562,6 +593,15 @@ section { padding-block: var(--section-space); border-top: 1px solid var(--line)
             <li>English, Hindi or Hinglish</li>
           </ul>
           <ul class="chips"><li>Retell</li><li>Vapi</li><li>Bolna</li><li>LiveKit</li></ul>
+        </article>
+        <article class="service card service-wide">
+          <p class="kicker">Payments and security</p>
+          <h3>Code reviews of webhook, payment and app security flows</h3>
+          <ul class="points">
+            <li>Webhooks and payment flows checked for retries, duplicate events and half-finished steps</li>
+            <li>App security: who can read and change each row, and keys that must never reach the browser</li>
+          </ul>
+          <ul class="chips"><li>Stripe</li><li>Webhooks</li><li>Supabase</li><li>AWS Lambda</li><li>Security review</li></ul>
         </article>
       </div>
     </section>
